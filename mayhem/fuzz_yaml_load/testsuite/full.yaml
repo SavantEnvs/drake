@@ -1,0 +1,19 @@
+i: 3
+d: 2.5
+b: true
+str: hello
+vec: [1, 2, 3]
+m:
+  a: {x: 1.0, s: q, ints: [1,2]}
+opt: 7
+var: !Inner {x: 2, s: z, ints: []}
+ev: [1, 2]
+em: [[1,0,0],[0,1,0],[0,0,1]]
+v3: [1, 2, 3]
+tf:
+  base_frame: world
+  translation: [1, 2, 3]
+  rotation: !Rpy {deg: [10, 20, 30]}
+dist: !Gaussian {mean: 1.0, stddev: 0.5}
+dvec: !UniformVector {min: [0, 0], max: [1, 2]}
+inners: [{x: 1, s: a, ints: [3]}]
