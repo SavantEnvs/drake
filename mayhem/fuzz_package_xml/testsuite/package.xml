@@ -1,0 +1,4 @@
+<?xml version="1.0"?>
+<package format="2"><name>my_pkg</name><version>1.0.0</version><description>d</description>
+<maintainer email="a@b.c">m</maintainer><license>BSD</license>
+<export><deprecated>use other_pkg</deprecated></export></package>

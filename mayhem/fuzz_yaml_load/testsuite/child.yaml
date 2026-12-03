@@ -1,0 +1,5 @@
+doc:
+  i: 1
+  str: "x"
+  var: 3.5
+  dvec: [!Deterministic {value: 1}, !Uniform {min: 0, max: 1}]

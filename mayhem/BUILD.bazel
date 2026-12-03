@@ -1,0 +1,60 @@
+# Fuzz harnesses for the Mayhem integration (built by mayhem/build.sh).
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+package(default_visibility = ["//visibility:private"])
+
+cc_library(
+    name = "lsan_off",
+    srcs = ["lsan_off.cc"],
+    alwayslink = True,
+)
+
+# The canonical LLVM run-once driver, copied from $STANDALONE_FUZZ_MAIN by build.sh.
+cc_library(
+    name = "standalone_main",
+    srcs = ["standalone_main.c"],
+    alwayslink = True,
+)
+
+HARNESSES = {
+    "fuzz_yaml_load": [
+        "//common:essential",
+        "//common/schema:stochastic",
+        "//common/schema:transform",
+        "//common/yaml",
+    ],
+    "fuzz_clp_qp": [
+        "//common:essential",
+        "//solvers:clp_solver",
+        "//solvers:mathematical_program",
+    ],
+    "fuzz_read_obj": [
+        "//common:essential",
+        "//common:memory_file",
+        "//geometry:in_memory_mesh",
+        "//geometry:mesh_source",
+        "//geometry:read_obj",
+    ],
+    "fuzz_package_xml": [
+        "//common:essential",
+        "//multibody/parsing:package_map",
+    ],
+}
+
+[cc_library(
+    name = name + "_lib",
+    srcs = ["harnesses/" + name + ".cc"],
+    deps = deps + ["@eigen"],
+    alwayslink = True,
+) for name, deps in HARNESSES.items()]
+
+[cc_binary(
+    name = name,
+    linkopts = ["-fsanitize=fuzzer"],
+    deps = [name + "_lib", ":lsan_off"],
+) for name in HARNESSES]
+
+[cc_binary(
+    name = name + "-standalone",
+    deps = [name + "_lib", ":lsan_off", ":standalone_main"],
+) for name in HARNESSES]

@@ -1,0 +1,5 @@
+tf:
+  translation: !UniformVector {min: [0,0,0], max: [1,1,1]}
+  rotation: !Uniform {}
+var: !Other {count: 4, label: hi}
+dist: !UniformDiscrete {values: [1, 2, 3]}
